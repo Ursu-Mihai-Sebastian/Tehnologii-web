@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ post.title }}</title>
+  <link rel="stylesheet" href="{% static 'CSS/post_detail_style.css' %}">
+</head>
+<body>
+  <article class="post-detail-card">
+    <h1>{{ post.title }}</h1>
+    <p class="post-date">Posted on {{ post.post_date }}</p>
+    {% if post.image %}
+      <img src="{{ post.image.url }}" alt="{{ post.title }}" class="post-detail-img">
+    {% endif %}
+    <p class="post-text">{{ post.paragraph }}</p>
+    <p class="post-extra">{{ post.more_details_for_the_dedicated_page }}</p>
+    <a href="{% url 'home' %}" class="back-link">Inapoi la Home</a>
+  </article>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'CSS/style.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/login_style.css' %}">
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="login-image">
+      <img src="{% static 'MEDIA/tw.png' %}" alt="Imagine login">
+    </div>
+    <div class="separator"></div>
+    <form class="login-form" id="loginForm">
+      <h1>Login</h1>
+      <input type="email" id="email" placeholder="Email (prenume.nume[00]@e-uvt.ro)">
+      <input type="password" id="password" placeholder="Parola">
+      <button type="submit">Login</button>
+      <p class="register-text">
+        Nu ai cont? <a href="{% url 'register' %}">Inregistreaza-te</a>
+      </p>
+    </form>
+  </div>
+
+  <script src="{% static 'JS/login_js.js' %}"></script>
+</body>
+
+</html>

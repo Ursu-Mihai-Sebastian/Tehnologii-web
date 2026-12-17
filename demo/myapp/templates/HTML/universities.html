@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Universitati - Comunitatea de Tehnologii Web</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'CSS/universities_style.css' %}">
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <h1>Comunitatea de Tehnologii Web 2025</h1>
+      <nav>
+        <a href="{% url 'home' %}">Acasa</a>
+        <a href="{% url 'universities' %}">Universitati</a>
+        <a href="{% url 'meals' %}">Retete</a>
+        <a href="{% url 'galerie' %}">Galerie</a>
+        <a href="{% url 'chatbot' %}">ChatBot</a>
+        <a href="{% url 'login' %}">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Universitati din Romania</h2>
+
+    <div class="controls">
+      <div class="search-group">
+        <label for="q">Filtru (optional):</label>
+        <input type="text" id="q" placeholder="caută după nume..." autocomplete="off">
+      </div>
+      <button id="exportBtn" type="button">Export CSV</button>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Nume</th>
+            <th>Tara</th>
+            <th>Site</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="{% static 'JS/universities_js.js' %}"></script>
+</body>
+
+</html>

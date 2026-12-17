@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0f172a;
+  color: #e5e7eb;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background-color: #1e293b;
+  padding: 1rem;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+header nav a {
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+header nav a:hover {
+  color: #38bdf8;
+}
+
+main {
+  width: min(1000px, 92%);
+  margin: 2rem auto;
+  flex: 1;
+}
+
+h1 {
+  margin-bottom: 1rem;
+}
+
+#searchForm {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+#queryInput {
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.4rem;
+  border: 1px solid #334155;
+  background-color: #1e293b;
+  color: #e5e7eb;
+  flex: 1;
+  font-size: 1rem;
+}
+
+#searchBtn {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 0.4rem;
+  background-color: #3b82f6;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#searchBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#status {
+  min-height: 1.5rem;
+  margin: 0.5rem 0;
+  color: #94a3b8;
+}
+
+#results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.card {
+  background-color: #1e293b;
+  padding: 1rem;
+  border: 1px solid #334155;
+  border-radius: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 0.4rem;
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  color: #f8fafc;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+#exportBtn {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 0.4rem;
+  background-color: #10b981;
+  color: #ffffff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#exportBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+footer {
+  text-align: center;
+  padding: 1rem;
+  background-color: #1e293b;
+  color: #94a3b8;
+}

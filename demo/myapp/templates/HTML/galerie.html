@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galerie - Comunitatea de Tehnologii Web</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'CSS/galerie.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <h1>Comunitatea de Tehnologii Web 2025</h1>
+      <nav>
+        <a href="{% url 'home' %}">Acasa</a>
+        <a href="{% url 'universities' %}">Universitati</a>
+        <a href="{% url 'meals' %}">Retete</a>
+        <a href="{% url 'galerie' %}">Galerie</a>
+        <a href="{% url 'chatbot' %}">ChatBot</a>
+        <a href="{% url 'login' %}">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="carousel-container">
+    <div class="carousel-view">
+      <img id="carousel-image" src="{% static 'MEDIA/tw.png' %}" alt="Carusel">
+    </div>
+  </main>
+
+  <script src="{% static 'TS/cursor.js' %}"></script>
+  <script src="{% static 'TS/galerie.js' %}"></script>
+</body>
+
+</html>

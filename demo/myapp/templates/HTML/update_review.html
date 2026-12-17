@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modifica Review</title>
+  <link rel="stylesheet" href="{% static 'CSS/review_style.css' %}">
+</head>
+<body>
+  <div class="review-card">
+    <h1>Update Review</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Update Review</button>
+    </form>
+    <a href="{% url 'home' %}" class="back-link">Back to Home</a>
+  </div>
+</body>
+</html>

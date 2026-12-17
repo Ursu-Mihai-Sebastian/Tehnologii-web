@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acasa - Comunitatea de Tehnologii Web</title>
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
+  <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
+</head>
+<body>
+  <header>
+    <div class="container header-container">
+      <h1>Comunitatea de Tehnologii Web 2025</h1>
+      <nav>
+        <a href="{% url 'home' %}">Acasa</a>
+        <a href="{% url 'universities' %}">Universitati</a>
+        <a href="{% url 'meals' %}">Retete</a>
+        <a href="{% url 'galerie' %}">Galerie</a>
+        <a href="{% url 'chatbot' %}">ChatBot</a>
+        <a href="{% url 'login' %}">Logout</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="columns">
+      <div class="column">
+        <h2>Lista de facultati</h2>
+        <p>Exploreaza programele academice si oportunitatile oferite de facultatile partenere din universitate.</p>
+        <a href="{% url 'universities' %}" class="btn">Vezi mai mult</a>
+      </div>
+
+      <div class="column">
+        <h2>Tehnologii relevante</h2>
+        <p>Afla ce tehnologii web moderne (HTML5, CSS3, TypeScript, React) se cer in industria actuala.</p>
+        <a href="#" class="btn">Vezi mai mult</a>
+      </div>
+
+      <div class="column">
+        <h2>ChatBot</h2>
+        <p>Interactioneaza cu asistentul nostru virtual pentru a primi raspunsuri rapide la intrebarile despre laborator.</p>
+        <a href="{% url 'chatbot' %}" class="btn">Vezi mai mult</a>
+      </div>
+    </section>
+
+    <section class="posts-section">
+      <h2>Postari</h2>
+      <div class="posts-grid">
+        {% for post in posts %}
+          <article class="post-card">
+            <h3 class="post-title">{{ post.title }}</h3>
+            <p class="post-date">Posted on {{ post.post_date }}</p>
+            {% if post.image %}
+              <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-small">
+            {% endif %}
+            <p class="post-paragraph">{{ post.paragraph }}</p>
+            <a href="{% url 'post_detail' post.id %}" class="post-btn">Detalii</a>
+          </article>
+        {% empty %}
+          <p>Nu exista postari inca.</p>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="reviews-section">
+      <h2>Reviews</h2>
+      <ul>
+        {% for review in reviews %}
+          <li>
+            <p><strong>{{ review.email }}</strong> ({{ review.date }})</p>
+            <p>Rating: {{ review.rating }}</p>
+            <p>{{ review.comment }}</p>
+            <a href="{% url 'update_review' review.id %}">Update</a>
+            <a href="{% url 'delete_review' review.id %}">Delete</a>
+          </li>
+        {% empty %}
+          <li>Nu exista review-uri inca.</li>
+        {% endfor %}
+      </ul>
+      <a href="{% url 'submit_review' %}" class="btn">Leave a Review</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-container">
+      <p>&copy; 2026 Comunitatea de Tehnologii Web</p>
+      <p>
+        <a href="https://www.uvt.ro" target="_blank" rel="noreferrer">Universitatea de Vest din Timisoara</a> |
+        <a href="https://fmi.uvt.ro" target="_blank" rel="noreferrer">Facultatea de Matematica si Informatica</a>
+      </p>
+    </div>
+  </footer>
+  <script src="{% static 'TS/cursor.js' %}"></script>
+</body>
+</html>
